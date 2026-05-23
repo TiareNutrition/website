@@ -1,0 +1,2105 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tiare Sandoval · Nutricionista Bariátrica</title>
+  <meta name="description" content="Acompañamiento clínico boutique para pacientes bariátricos. Online en todo Chile y presencial en Talca." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      --brand-deep: #2A1B5C;
+      --brand-deep-soft: #3D2870;
+      --brand-gold: #E8B73A;
+      --brand-gold-soft: #F5D26B;
+      --ink: #1F1A2E;
+      --ink-soft: #524C66;
+      --surface: #FFFFFF;
+      --surface-alt: #F7F5FA;
+      --surface-card: #FBFAFD;
+      --border: #E8E3F0;
+
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 24px;
+
+      --shadow-soft: 0 4px 24px -8px rgba(42, 27, 92, 0.08);
+      --shadow-card: 0 12px 40px -12px rgba(42, 27, 92, 0.12);
+      --shadow-hero: 0 32px 80px -20px rgba(42, 27, 92, 0.25);
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: var(--surface);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .font-display { font-family: var(--font-display); }
+    .font-body    { font-family: var(--font-body); }
+
+    .display-xl { font-family: var(--font-display); font-weight: 600; font-variation-settings: "opsz" 144; letter-spacing: -0.03em; line-height: 1.05; }
+    .display-lg { font-family: var(--font-display); font-weight: 500; font-variation-settings: "opsz" 144; letter-spacing: -0.025em; line-height: 1.1; }
+    .display-md { font-family: var(--font-display); font-weight: 600; font-variation-settings: "opsz" 36; letter-spacing: -0.02em; line-height: 1.15; }
+
+    .eyebrow {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand-gold);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--brand-gold);
+      display: inline-block;
+    }
+
+    .hl-italic {
+      font-style: italic;
+      color: var(--brand-deep);
+      font-weight: 500;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.005em;
+      padding: 16px 28px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: background-color 250ms ease-out, color 250ms ease-out, transform 250ms ease-out, box-shadow 250ms ease-out, border-color 250ms ease-out;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--brand-deep); color: #fff; }
+    .btn-primary:hover { background: var(--brand-deep-soft); transform: translateY(-2px); box-shadow: var(--shadow-card); }
+    .btn-gold { background: var(--brand-gold); color: var(--ink); }
+    .btn-gold:hover { background: var(--brand-gold-soft); transform: translateY(-2px); box-shadow: var(--shadow-card); }
+    .btn-ghost { background: transparent; color: var(--ink); border-color: var(--border); }
+    .btn-ghost:hover { background: var(--surface-alt); border-color: var(--brand-deep); }
+    .btn-outline-dark { background: transparent; color: var(--ink); border-color: var(--ink); }
+    .btn-outline-dark:hover { background: var(--ink); color: #fff; }
+
+    /* Focus */
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 2px solid var(--brand-gold);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    /* Container */
+    .container-x { max-width: 1280px; margin-inline: auto; padding-inline: 32px; }
+    .container-narrow { max-width: 880px; margin-inline: auto; padding-inline: 32px; }
+    @media (max-width: 768px) {
+      .container-x, .container-narrow { padding-inline: 24px; }
+    }
+
+    /* Navbar */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      background: rgba(255,255,255,0);
+      transition: background 300ms ease-out, backdrop-filter 300ms ease-out, border-color 300ms ease-out, box-shadow 300ms ease-out;
+      border-bottom: 1px solid transparent;
+    }
+    .nav.scrolled {
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom-color: var(--border);
+    }
+    @media (max-width: 768px) {
+      .nav { height: 64px; }
+    }
+    .nav-link {
+      position: relative;
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 15px;
+      color: var(--ink-soft);
+      text-decoration: none;
+      transition: color 250ms ease-out;
+      padding: 4px 0;
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: -2px;
+      width: 100%;
+      height: 1.5px;
+      background: var(--brand-deep);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 250ms var(--ease-out);
+    }
+    .nav-link:hover { color: var(--brand-deep); }
+    .nav-link:hover::after { transform: scaleX(1); }
+
+    .logo-mark {
+      height: 44px;
+      width: auto;
+      border-radius: 6px;
+      display: block;
+    }
+
+    /* Mobile drawer */
+    .drawer {
+      position: fixed;
+      inset: 0 0 0 auto;
+      width: min(420px, 88vw);
+      background: var(--surface);
+      transform: translateX(100%);
+      transition: transform 400ms var(--ease-out);
+      z-index: 60;
+      padding: 96px 32px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-hero);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-overlay {
+      position: fixed; inset: 0;
+      background: rgba(31, 26, 46, 0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 400ms var(--ease-out);
+      z-index: 55;
+    }
+    .drawer-overlay.open { opacity: 1; pointer-events: auto; }
+    .drawer a {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 28px;
+      color: var(--ink);
+      text-decoration: none;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: -0.02em;
+    }
+
+    /* Hero — video fullscreen detrás del header */
+    .hero {
+      position: relative;
+      padding: 200px 0 100px;
+      margin-top: -80px;
+      background-color: #ffffff;
+      overflow: hidden;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      isolation: isolate;
+    }
+    .hero-video-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      opacity: 0.65;
+      filter: blur(3px) saturate(0.95);
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.78) 35%, rgba(255,255,255,0.45) 55%, rgba(255,255,255,0.2) 80%, rgba(255,255,255,0.1) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .hero .container-x { position: relative; z-index: 2; width: 100%; }
+    @media (max-width: 1024px) {
+      .hero { padding: 130px 0 80px; min-height: auto; }
+      .hero::before {
+        background: linear-gradient(to bottom, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.85) 50%, #ffffff 85%);
+      }
+      .hero-video-bg { opacity: 0.5; }
+    }
+    @media (max-width: 768px) {
+      .hero { margin-top: -64px; padding: 110px 0 60px; min-height: auto; }
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 56% 44%;
+      gap: 72px;
+      align-items: center;
+    }
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; padding-top: 0; }
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(40px, 5.5vw, 72px);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      font-variation-settings: "opsz" 144;
+      margin: 18px 0 0;
+    }
+    .hero p.lede {
+      font-size: 18px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+      max-width: 540px;
+      margin-top: 24px;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+    .hero-microtext {
+      font-size: 13px;
+      color: var(--ink-soft);
+      opacity: 0.8;
+      margin-top: 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-microtext .dot {
+      width: 6px; height: 6px; border-radius: 999px;
+      background: #4ade80;
+      box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.18);
+    }
+
+    /* Hero media (video / image, semi-transparent) */
+    .hero-image-wrap {
+      position: relative;
+      aspect-ratio: 4/5;
+      width: 100%;
+      max-width: 540px;
+      margin-left: auto;
+      transform: rotate(-1deg);
+    }
+    @media (max-width: 1024px) {
+      .hero-image-wrap { aspect-ratio: 16/10; max-width: 100%; transform: none; }
+    }
+    .hero-media {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: #ffffff;
+      transition: filter 600ms var(--ease-out);
+    }
+    .hero-media video,
+    .hero-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.78;
+      mix-blend-mode: multiply;
+      filter: saturate(0.92) contrast(1.02);
+      transition: opacity 600ms var(--ease-out), transform 1400ms var(--ease-out);
+    }
+    .hero-media:hover video,
+    .hero-media:hover img { opacity: 0.92; transform: scale(1.02); }
+    /* Soft white edge fade so text never competes with imagery */
+    .hero-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.45) 28%, rgba(255,255,255,0) 55%);
+      pointer-events: none;
+    }
+    .hero-media-meta {
+      position: absolute;
+      left: 20px; bottom: 20px;
+      z-index: 2;
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand-deep);
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(6px);
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .hero-media-meta .pulse {
+      width: 6px; height: 6px; border-radius: 999px; background: var(--brand-gold);
+      box-shadow: 0 0 0 4px rgba(232,183,58,0.25);
+    }
+
+    /* SVG breath line behind hero image */
+    .breath-line {
+      position: absolute;
+      top: -30px; left: -40px;
+      width: 120%;
+      height: 120%;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .breath-line path {
+      fill: none;
+      stroke: var(--brand-gold);
+      stroke-width: 1;
+      opacity: 0.6;
+      stroke-dasharray: 1400;
+      stroke-dashoffset: 1400;
+      animation: drawline 1500ms var(--ease-out) 200ms forwards;
+    }
+    @keyframes drawline {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Hero entry animations */
+    .hero-anim { opacity: 0; transform: translateY(12px); animation: heroIn 700ms var(--ease-out) forwards; }
+    .hero-anim.delay-0 { animation-delay: 0ms; }
+    .hero-anim.delay-1 { animation-delay: 100ms; }
+    .hero-anim.delay-2 { animation-delay: 250ms; }
+    .hero-anim.delay-3 { animation-delay: 400ms; }
+    @keyframes heroIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-photo-anim {
+      opacity: 0;
+      transform: scale(0.96) rotate(-1deg);
+      animation: photoIn 1000ms var(--ease-out) 200ms forwards;
+    }
+    @keyframes photoIn {
+      to { opacity: 1; transform: scale(1) rotate(-1deg); }
+    }
+    @media (max-width: 1024px) {
+      .hero-photo-anim {
+        transform: scale(0.96);
+        animation-name: photoInMobile;
+      }
+      @keyframes photoInMobile {
+        to { opacity: 1; transform: scale(1); }
+      }
+    }
+
+    /* Strip credibilidad */
+    .strip {
+      background: var(--brand-deep);
+      color: #fff;
+      padding: 56px 0;
+    }
+    .strip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+    .strip-item {
+      padding: 12px 32px;
+      border-left: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .strip-item:first-child { border-left: none; }
+    .strip-num {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 56px;
+      line-height: 1;
+      color: var(--brand-gold);
+      letter-spacing: -0.02em;
+      font-variation-settings: "opsz" 144;
+    }
+    .strip-label {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.85);
+    }
+    @media (max-width: 768px) {
+      .strip-grid { grid-template-columns: 1fr; }
+      .strip-item { border-left: none; border-top: 1px solid rgba(255,255,255,0.12); padding: 28px 0; }
+      .strip-item:first-child { border-top: none; padding-top: 0; }
+      .strip-num { font-size: 44px; }
+    }
+
+    /* Section base */
+    section.padded { padding: 120px 0; }
+    @media (max-width: 768px) { section.padded { padding: 80px 0; } }
+    .surface-alt { background: var(--surface-alt); }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 64px;
+    }
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(32px, 4vw, 48px);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin: 18px 0 16px;
+      color: var(--ink);
+      font-variation-settings: "opsz" 144;
+    }
+    .section-head p {
+      color: var(--ink-soft);
+      font-size: 17px;
+      line-height: 1.65;
+    }
+
+    /* Sobre Tiare */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 42% 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+    @media (max-width: 1024px) {
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    }
+    .about-photo {
+      aspect-ratio: 4/5;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      background: linear-gradient(160deg, #e8dfd0 0%, #c9b89a 100%);
+      position: relative;
+      filter: saturate(0.95);
+      transition: filter 600ms var(--ease-out);
+    }
+    .about-photo:hover { filter: saturate(1.05); }
+    .about-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 1200ms var(--ease-out);
+    }
+    .about-photo:hover img { transform: scale(1.03); }
+    .about-photo .placeholder-stripes {
+      position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(45deg,
+        rgba(42, 27, 92, 0.05) 0 1px,
+        transparent 1px 24px);
+    }
+    .about-photo .placeholder-meta {
+      position: absolute; left: 20px; bottom: 20px;
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: rgba(31,26,46,0.55);
+      background: rgba(255,255,255,0.6);
+      backdrop-filter: blur(6px);
+      padding: 6px 10px; border-radius: 6px;
+    }
+    .about-text h2 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(32px, 4vw, 48px);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin: 16px 0 24px;
+      color: var(--ink);
+    }
+    .about-text p {
+      color: var(--ink-soft);
+      font-size: 17px;
+      line-height: 1.7;
+      margin: 0 0 20px;
+      max-width: 600px;
+    }
+    .signature {
+      margin-top: 32px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .signature .t-mark {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 80px;
+      color: var(--brand-gold);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .signature .sig-meta {
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .signature .sig-meta .name { font-family: var(--font-display); font-style: italic; font-size: 18px; color: var(--ink); }
+    .signature .sig-meta .role { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+
+    /* Método pillars */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 768px) {
+      .pillars-grid { grid-template-columns: 1fr; }
+    }
+    .pillar {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 40px 36px;
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform 500ms var(--ease-out), box-shadow 500ms var(--ease-out), border-color 500ms var(--ease-out);
+    }
+    .pillar::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(420px 220px at var(--mx, 50%) var(--my, -10%),
+          rgba(232, 183, 58, 0.10),
+          transparent 60%);
+      opacity: 0;
+      transition: opacity 500ms var(--ease-out);
+      z-index: -1;
+      pointer-events: none;
+    }
+    .pillar::after {
+      content: "";
+      position: absolute;
+      left: 0; top: 24px; bottom: 24px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--brand-gold), transparent);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 600ms var(--ease-out);
+    }
+    .pillar:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-card);
+      border-color: rgba(232, 183, 58, 0.45);
+    }
+    .pillar:hover::before { opacity: 1; }
+    .pillar:hover::after { transform: scaleY(1); }
+    .pillar-num {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 32px;
+      color: var(--brand-gold);
+      opacity: 0.55;
+      letter-spacing: -0.02em;
+      display: inline-block;
+      transition: transform 600ms var(--ease-out), opacity 500ms var(--ease-out), color 500ms var(--ease-out);
+    }
+    .pillar:hover .pillar-num {
+      transform: translateX(4px) scale(1.18);
+      opacity: 1;
+    }
+    .pillar h3 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 22px;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+      margin: 16px 0 0;
+      transition: color 400ms var(--ease-out), transform 500ms var(--ease-out);
+    }
+    .pillar:hover h3 { color: var(--brand-deep); transform: translateX(2px); }
+    .pillar p {
+      color: var(--ink-soft);
+      font-size: 16px;
+      line-height: 1.65;
+      margin-top: 12px;
+    }
+
+    /* Servicios */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    @media (max-width: 1024px) { .services-grid { grid-template-columns: 1fr; } }
+    .service {
+      position: relative;
+      background: var(--surface-card);
+      border-radius: var(--radius-lg);
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 500ms var(--ease-out), box-shadow 500ms var(--ease-out), background-color 500ms var(--ease-out), border-color 500ms var(--ease-out);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .service::before {
+      content: "";
+      position: absolute;
+      top: -40%; right: -30%;
+      width: 70%; aspect-ratio: 1;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(232, 183, 58, 0.18), transparent 65%);
+      opacity: 0;
+      transform: scale(0.6);
+      transition: opacity 600ms var(--ease-out), transform 700ms var(--ease-out);
+      z-index: -1;
+      pointer-events: none;
+    }
+    .service::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 3px;
+      background: linear-gradient(to right, var(--brand-gold), var(--brand-deep));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 700ms var(--ease-out);
+    }
+    .service:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 32px 70px -28px rgba(42,27,92,0.28);
+      background: var(--surface);
+      border-color: rgba(42, 27, 92, 0.10);
+    }
+    .service:hover::before { opacity: 1; transform: scale(1); }
+    .service:hover::after  { transform: scaleX(1); }
+    .service-icon {
+      width: 48px; height: 48px;
+      color: var(--brand-deep);
+      stroke-width: 1.5px;
+      transition: transform 600ms var(--ease-out), color 400ms var(--ease-out);
+    }
+    .service:hover .service-icon {
+      transform: translateY(-2px) rotate(-6deg) scale(1.08);
+      color: var(--brand-gold);
+    }
+    .service .tagline {
+      font-family: var(--font-body);
+      font-weight: 500; font-size: 13px;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--brand-gold);
+      margin-top: 32px;
+      position: relative;
+      display: inline-flex; align-items: center; gap: 10px;
+      transition: letter-spacing 500ms var(--ease-out);
+    }
+    .service .tagline::before {
+      content: "";
+      width: 16px; height: 1px;
+      background: var(--brand-gold);
+      transition: width 500ms var(--ease-out);
+    }
+    .service:hover .tagline { letter-spacing: 0.14em; }
+    .service:hover .tagline::before { width: 28px; }
+    .service h3 {
+      font-family: var(--font-display);
+      font-weight: 600; font-size: 24px;
+      color: var(--ink);
+      margin: 12px 0 20px;
+      letter-spacing: -0.015em;
+      transition: color 400ms var(--ease-out);
+    }
+    .service:hover h3 { color: var(--brand-deep); }
+    .service ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 28px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .service ul li {
+      position: relative;
+      padding-left: 18px;
+      color: var(--ink-soft);
+      font-size: 15px;
+      line-height: 1.7;
+      transition: transform 400ms var(--ease-out), color 400ms var(--ease-out);
+    }
+    .service:hover ul li { transform: translateX(2px); color: var(--ink); }
+    .service:hover ul li:nth-child(1) { transition-delay: 30ms; }
+    .service:hover ul li:nth-child(2) { transition-delay: 60ms; }
+    .service:hover ul li:nth-child(3) { transition-delay: 90ms; }
+    .service:hover ul li:nth-child(4) { transition-delay: 120ms; }
+    .service ul li::before {
+      content: "·";
+      position: absolute;
+      left: 0;
+      color: var(--brand-gold);
+      font-size: 22px;
+      line-height: 1.4;
+      font-weight: 700;
+      transition: transform 400ms var(--ease-out);
+    }
+    .service:hover ul li::before { transform: scale(1.4) translateX(-2px); }
+    .service-foot {
+      margin-top: auto;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      letter-spacing: 0.02em;
+    }
+
+    /* CTA inline */
+    .cta-band {
+      background: var(--brand-deep);
+      padding: 80px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-band::before {
+      content: "";
+      position: absolute;
+      right: -120px; top: -60px;
+      width: 420px; height: 420px;
+      background-image: radial-gradient(rgba(255,255,255,0.4) 1px, transparent 1.2px);
+      background-size: 18px 18px;
+      opacity: 0.06;
+      pointer-events: none;
+    }
+    .cta-band-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 48px;
+      align-items: center;
+      position: relative;
+    }
+    @media (max-width: 1024px) {
+      .cta-band-grid { grid-template-columns: 1fr; gap: 32px; text-align: center; justify-items: center; }
+    }
+    .cta-band h2 {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(28px, 3.5vw, 40px);
+      color: #fff;
+      max-width: 640px;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    @media (max-width: 1024px) { .pricing-grid { grid-template-columns: 1fr; } }
+    .price-card {
+      border-radius: var(--radius-lg);
+      padding: 48px 40px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .price-card.online {
+      background: var(--brand-deep);
+      color: #fff;
+      box-shadow: var(--shadow-card);
+    }
+    .price-card.presencial {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+    .price-card .badge {
+      display: inline-block;
+      background: var(--brand-gold);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 20px;
+      align-self: flex-start;
+    }
+    .price-card h3 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+    }
+    .price-card .pc-sub {
+      font-size: 14px;
+      opacity: 0.8;
+      margin-bottom: 28px;
+    }
+    .price-list {
+      list-style: none;
+      padding: 0; margin: 0 0 24px;
+      display: flex; flex-direction: column;
+      gap: 14px;
+    }
+    .price-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed currentColor;
+      border-color: rgba(255,255,255,0.18);
+    }
+    .price-card.presencial .price-row { border-color: var(--border); }
+    .price-row .label { font-weight: 500; font-size: 15px; opacity: 0.95; }
+    .price-row .value {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 22px;
+      color: var(--brand-gold);
+      letter-spacing: -0.01em;
+    }
+    .price-card.presencial .price-row .value { color: var(--brand-deep); }
+    .price-includes {
+      list-style: none;
+      padding: 0; margin: 0 0 28px;
+      display: flex; flex-direction: column; gap: 10px;
+      font-size: 14px;
+      opacity: 0.95;
+    }
+    .price-includes li {
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .price-includes li svg {
+      flex-shrink: 0;
+      color: var(--brand-gold);
+      margin-top: 3px;
+    }
+    .price-card .pc-cta {
+      margin-top: auto;
+      width: 100%;
+    }
+    .pricing-foot {
+      text-align: center;
+      max-width: 720px;
+      margin: 32px auto 0;
+      font-size: 13px;
+      color: var(--ink-soft);
+      opacity: 0.85;
+    }
+
+    /* Testimonios — marquee infinito */
+    .testi-marquee {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+    }
+    .testi-track {
+      display: flex;
+      gap: 32px;
+      width: max-content;
+      animation: testi-scroll 60s linear infinite;
+      will-change: transform;
+    }
+    .testi-marquee:hover .testi-track,
+    .testi-marquee:focus-within .testi-track { animation-play-state: paused; }
+    @keyframes testi-scroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .testi-track .testi {
+      width: 380px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 600px) {
+      .testi-track { gap: 20px; animation-duration: 70s; }
+      .testi-track .testi { width: 290px; }
+    }
+    .testi {
+      position: relative;
+      background: var(--surface-card);
+      border-radius: var(--radius-md);
+      padding: 40px 36px;
+      border: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform 500ms var(--ease-out), box-shadow 500ms var(--ease-out), border-color 500ms var(--ease-out), background-color 500ms var(--ease-out);
+    }
+    .testi::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, rgba(232, 183, 58, 0.06), transparent 50%);
+      opacity: 0;
+      transition: opacity 600ms var(--ease-out);
+      z-index: -1;
+      pointer-events: none;
+    }
+    .testi::after {
+      content: "";
+      position: absolute;
+      left: 36px; right: 36px; bottom: 24px;
+      height: 1px;
+      background: linear-gradient(to right, var(--brand-gold), transparent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 700ms var(--ease-out);
+    }
+    .testi:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-card);
+      border-color: rgba(232, 183, 58, 0.4);
+      background: var(--surface);
+    }
+    .testi:hover::before { opacity: 1; }
+    .testi:hover::after  { transform: scaleX(1); }
+    .testi .qmark {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 64px;
+      line-height: 0.6;
+      color: var(--brand-gold);
+      opacity: 0.4;
+      margin-bottom: 12px;
+      display: inline-block;
+      transform-origin: left top;
+      transition: transform 600ms var(--ease-out), opacity 500ms var(--ease-out);
+    }
+    .testi:hover .qmark {
+      transform: scale(1.25) translate(2px, -2px);
+      opacity: 0.7;
+    }
+    .testi blockquote {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 500;
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--ink);
+      margin: 0 0 24px;
+      letter-spacing: -0.005em;
+      transition: color 400ms var(--ease-out);
+    }
+    .testi:hover blockquote { color: var(--brand-deep); }
+    .testi .who {
+      margin-top: auto;
+      position: relative;
+      padding-left: 0;
+      transition: padding-left 500ms var(--ease-out);
+    }
+    .testi .who::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 50%;
+      width: 0; height: 1px;
+      background: var(--brand-gold);
+      transition: width 500ms var(--ease-out);
+      transform: translateY(-50%);
+    }
+    .testi:hover .who { padding-left: 28px; }
+    .testi:hover .who::before { width: 20px; }
+    .testi .who .name { font-weight: 600; font-size: 15px; color: var(--ink); }
+    .testi .who .role { font-size: 13px; color: var(--ink-soft); opacity: 0.85; margin-top: 2px; }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: 28px 0;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 24px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 17px;
+      color: var(--ink);
+      text-align: left;
+      letter-spacing: -0.005em;
+    }
+    .faq-icon {
+      width: 22px; height: 22px;
+      flex-shrink: 0;
+      transition: transform 300ms var(--ease-out);
+      color: var(--brand-deep);
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 400ms var(--ease-smooth);
+    }
+    .faq-panel-inner { overflow: hidden; }
+    .faq-item.open .faq-panel { grid-template-rows: 1fr; }
+    .faq-panel-content {
+      padding: 0 0 28px;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--ink-soft);
+      max-width: 720px;
+    }
+
+    /* Contacto */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 40% 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) { .contact-grid { grid-template-columns: 1fr; gap: 48px; } }
+    .contact-info h2 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(32px, 4vw, 44px);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin: 16px 0 24px;
+    }
+    .contact-info p { color: var(--ink-soft); font-size: 16px; line-height: 1.65; margin: 0 0 36px; max-width: 420px; }
+    .contact-blocks { display: flex; flex-direction: column; gap: 24px; }
+    .contact-block { display: flex; gap: 16px; align-items: flex-start; }
+    .contact-block .icon-wrap {
+      width: 44px; height: 44px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--brand-deep);
+      flex-shrink: 0;
+    }
+    .contact-block .label {
+      font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--brand-deep);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .contact-block .value { color: var(--ink-soft); font-size: 16px; line-height: 1.5; }
+    .contact-form {
+      background: var(--surface-card);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      border: 1px solid var(--border);
+    }
+    @media (max-width: 768px) { .contact-form { padding: 28px; } }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 768px) { .form-row { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
+    .field label {
+      font-size: 13px; font-weight: 500; color: var(--ink-soft);
+    }
+    .field input, .field textarea, .field select {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      font-family: var(--font-body);
+      font-size: 15px;
+      color: var(--ink);
+      transition: border-color 200ms ease-out, box-shadow 200ms ease-out;
+      width: 100%;
+    }
+    .field textarea { resize: vertical; min-height: 120px; }
+    .field input:focus, .field textarea:focus, .field select:focus {
+      outline: none;
+      border-color: var(--brand-deep);
+      box-shadow: var(--shadow-soft);
+    }
+    .field.invalid input, .field.invalid textarea {
+      border-color: #c53030;
+    }
+    .form-feedback { font-size: 13px; color: var(--brand-deep); margin-top: 12px; min-height: 18px; }
+
+    /* Map */
+    .map-wrap {
+      margin-top: 80px;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 0;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    @media (max-width: 1024px) {
+      .map-wrap { grid-template-columns: 1fr; margin-top: 64px; }
+    }
+    .map-meta {
+      background: var(--brand-deep);
+      color: #fff;
+      padding: 40px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+    .map-meta .eyebrow { color: var(--brand-gold); }
+    .map-meta h3 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin: 4px 0 8px;
+      color: #fff;
+    }
+    .map-meta p {
+      font-size: 15px;
+      line-height: 1.6;
+      opacity: 0.85;
+      margin: 0 0 12px;
+      max-width: 320px;
+    }
+    .map-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+    .map-meta .btn-ghost { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.18); color: #fff; }
+    .map-meta .btn-ghost:hover { background: rgba(255,255,255,0.12); border-color: var(--brand-gold); }
+    .map-frame {
+      position: relative;
+      min-height: 380px;
+      background: var(--surface-alt);
+    }
+    .map-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: saturate(0.85) contrast(0.95);
+    }
+    .map-link {
+      position: absolute;
+      bottom: 16px; right: 16px;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(6px);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      transition: background 200ms ease-out, color 200ms ease-out;
+    }
+    .map-link:hover { background: var(--brand-deep); color: #fff; border-color: var(--brand-deep); }
+
+    /* Footer */
+    footer.site-foot {
+      background: var(--brand-deep);
+      color: rgba(255,255,255,0.85);
+      padding: 80px 0 32px;
+    }
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      gap: 48px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    @media (max-width: 1024px) { .foot-grid { grid-template-columns: 1fr 1fr; gap: 40px; } }
+    @media (max-width: 600px) { .foot-grid { grid-template-columns: 1fr; gap: 32px; } }
+    .foot-grid h4 {
+      font-family: var(--font-body);
+      font-weight: 600; font-size: 13px;
+      text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--brand-gold);
+      margin: 0 0 18px;
+    }
+    .foot-grid ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+    .foot-grid a {
+      color: rgba(255,255,255,0.78);
+      text-decoration: none;
+      font-size: 14.5px;
+      transition: color 200ms ease-out;
+    }
+    .foot-grid a:hover { color: #fff; }
+    .foot-tag { font-size: 14px; line-height: 1.65; max-width: 320px; opacity: 0.78; margin-top: 16px; }
+    .foot-socials { display: flex; gap: 10px; margin-top: 24px; }
+    .foot-socials a {
+      width: 40px; height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      display: inline-flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.85);
+      transition: background 200ms ease-out, border-color 200ms ease-out;
+    }
+    .foot-socials a:hover { background: var(--brand-gold); border-color: var(--brand-gold); color: var(--ink); }
+    .foot-bottom {
+      padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.65);
+    }
+
+    /* Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition:
+        opacity 700ms var(--ease-out) calc(var(--i, 0) * 100ms),
+        transform 700ms var(--ease-out) calc(var(--i, 0) * 100ms);
+      will-change: opacity, transform;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left { transform: translateX(-32px); }
+    .reveal-left.visible { transform: translateX(0); }
+    .reveal-right { transform: translateX(32px); }
+    .reveal-right.visible { transform: translateX(0); }
+
+    /* Scroll spacers between sections is provided by section padding */
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-delay: 0ms !important;
+        transition-duration: 0.001ms !important;
+        transition-delay: 0ms !important;
+      }
+      .hero-image-wrap { transform: none !important; }
+      .reveal, .reveal-left, .reveal-right { opacity: 1 !important; transform: none !important; }
+      .breath-line path { stroke-dashoffset: 0 !important; }
+    }
+
+    /* Tweak Lucide icon stroke globally */
+    [data-lucide] { stroke-width: 1.5; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <div class="container-x" style="display:flex; align-items:center; justify-content:space-between; width:100%;">
+      <a href="#top" aria-label="Inicio — Tiare Sandoval Nutricionista" style="display:flex; align-items:center; gap:14px; text-decoration:none;">
+        <img src="assets/logo.png" alt="Tiare Sandoval — Nutricionista" class="logo-mark" />
+        <span class="hidden lg:inline" style="display:none;"></span>
+      </a>
+
+      <nav aria-label="Principal" class="hidden lg:flex" style="display:none; gap:32px;">
+        <a class="nav-link" href="#sobre">Sobre Tiare</a>
+        <a class="nav-link" href="#metodo">Método</a>
+        <a class="nav-link" href="#servicios">Servicios</a>
+        <a class="nav-link" href="#pricing">Planes</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <a class="nav-link" href="#contacto">Contacto</a>
+      </nav>
+
+      <div style="display:flex; align-items:center; gap:12px;">
+        <a href="#contacto" class="btn btn-gold hidden lg:inline-flex" style="display:none; padding:12px 20px; font-size:14px;">Agendar consulta</a>
+        <button class="lg:hidden" id="menuOpen" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer" style="background:transparent;border:1px solid var(--border); padding:10px; border-radius:8px; cursor:pointer;">
+          <i data-lucide="menu" style="width:20px;height:20px;color:var(--ink);"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Drawer -->
+  <div class="drawer-overlay" id="drawerOverlay" aria-hidden="true"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <button class="absolute" id="menuClose" aria-label="Cerrar menú" style="position:absolute; top:24px; right:24px; background:transparent; border:1px solid var(--border); padding:10px; border-radius:8px; cursor:pointer;">
+      <i data-lucide="x" style="width:20px;height:20px;color:var(--ink);"></i>
+    </button>
+    <a href="#sobre" data-close>Sobre Tiare</a>
+    <a href="#metodo" data-close>Método</a>
+    <a href="#servicios" data-close>Servicios</a>
+    <a href="#pricing" data-close>Planes</a>
+    <a href="#faq" data-close>FAQ</a>
+    <a href="#contacto" data-close>Contacto</a>
+    <a href="#contacto" data-close class="btn btn-gold" style="margin-top:24px; align-self:flex-start;">Agendar consulta</a>
+  </aside>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <video class="hero-video-bg" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+        <source src="assets/hero-video.webm" type="video/webm" />
+      </video>
+      <div class="container-x">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow hero-anim delay-0">Nutrición Bariátrica · Talca &amp; Online</span>
+            <h1 id="hero-title" class="hero-anim delay-1" style="font-weight: 600; width: 750.953px;">Acompañamiento Nutricional en <span style="color: #1f1a2e;">todo </span>el proceso de tú 
+cirugía bariátrica.<span style="color: rgb(180, 158, 246);"></span></h1>
+            <p class="lede hero-anim delay-2">
+              Un método estructurado, humano y basado en evidencia para que la pérdida de peso se sostenga. Atención online en todo Chile y presencial en Talca.
+            </p>
+            <div class="hero-ctas hero-anim delay-3">
+              <a href="#contacto" class="btn btn-primary">
+                Agendar consulta
+                <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+              </a>
+              <a href="#metodo" class="btn btn-ghost">Conoce el método</a>
+            </div>
+            <div class="hero-microtext hero-anim delay-3">
+              <span class="dot" aria-hidden="true"></span>
+              Próxima disponibilidad: <strong style="color:var(--ink); font-weight:600; margin-left:4px;">esta semana</strong>
+            </div>
+          </div>
+
+          <div aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STRIP CREDIBILIDAD -->
+    <section class="strip" aria-label="Credenciales">
+      <div class="container-x">
+        <div class="strip-grid">
+          <div class="strip-item">
+            <div class="strip-num">+8</div>
+            <div class="strip-label">Años especializados</div>
+          </div>
+          <div class="strip-item">
+            <div class="strip-num">+1.200</div>
+            <div class="strip-label">Pacientes acompañados</div>
+          </div>
+          <div class="strip-item">
+            <div class="strip-num">96%</div>
+            <div class="strip-label">Adherencia al plan</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="padded" aria-labelledby="about-title">
+      <div class="container-x">
+        <div class="about-grid">
+          <div class="reveal reveal-left">
+            <div class="about-photo">
+              <img src="assets/tiare-portrait.jpg" alt="Tiare Sandoval Marchant, nutricionista, retrato en consulta" loading="lazy" />
+            </div>
+          </div>
+          <div class="about-text reveal reveal-right">
+            <span class="eyebrow">Sobre Tiare</span>
+            <h2 id="about-title">
+              No vine a darte una <span class="hl-italic">dieta</span>. Vine a sostener el cambio que ya empezaste.
+            </h2>
+            <p>
+              Soy <strong style="color:var(--ink); font-weight:600;">Tiare Sandoval Marchant</strong>, nutricionista clínica con magíster en cirugía bariátrica y trastornos de la conducta alimentaria. Llevo casi una década acompañando a personas que decidieron operarse —antes, durante y mucho después— y entiendo que el verdadero trabajo empieza al despertar de pabellón.
+            </p>
+            <p>
+              Mi consulta es boutique por elección: pocos pacientes, mucha atención. Cada plan se ajusta a tu fase quirúrgica, tu rutina y tu historia con la comida.
+            </p>
+            <div class="signature">
+              <span class="t-mark" aria-hidden="true">T.</span>
+              <div class="sig-meta">
+                <span class="name">Tiare Sandoval M.</span>
+                <span class="role">Nutricionista · Reg. SS Maule</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÉTODO -->
+    <section id="metodo" class="padded surface-alt" aria-labelledby="method-title">
+      <div class="container-x">
+        <div class="section-head reveal">
+          <span class="eyebrow">El Método 360°</span>
+          <h2 id="method-title">Cuatro pilares, <span class="hl-italic">un solo</span> objetivo: que el cambio dure.</h2>
+          <p>Una arquitectura clínica que coordina nutrición, cuerpo, mente y comunidad. Sin atajos, sin promesas vacías.</p>
+        </div>
+        <div class="pillars-grid">
+          <article class="pillar reveal" style="--i:0">
+            <div class="pillar-num">01</div>
+            <h3>Nutrición por fases</h3>
+            <p>Plan adaptado a tu etapa post-operatoria — líquidos, papilla, sólidos, mantención. Macronutrientes calculados por kilo de masa magra, no por moda.</p>
+          </article>
+          <article class="pillar reveal" style="--i:1">
+            <div class="pillar-num">02</div>
+            <h3>Cuerpo en movimiento</h3>
+            <p>Pauta de actividad progresiva en coordinación con tu kinesiólogo. Protegemos masa muscular cuando más se pierde: las primeras 12 semanas.</p>
+          </article>
+          <article class="pillar reveal" style="--i:2">
+            <div class="pillar-num">03</div>
+            <h3>Conducta alimentaria</h3>
+            <p>Espacio para hablar de hambre real, hambre emocional y los patrones que la cirugía no opera. Trabajamos con preguntas, no con prohibiciones.</p>
+          </article>
+          <article class="pillar reveal" style="--i:3">
+            <div class="pillar-num">04</div>
+            <h3>Seguimiento de por vida</h3>
+            <p>La cirugía es un día. La nueva vida son los siguientes 30 años. Controles trimestrales para sostener resultados y prevenir reganancia.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="padded" aria-labelledby="services-title">
+      <div class="container-x">
+        <div class="section-head reveal">
+          <span class="eyebrow">Servicios</span>
+          <h2 id="services-title">Tres formas de <span class="hl-italic">trabajar</span> juntas.</h2>
+          <p>Cada paciente entra por una puerta distinta. Estas son las tres más comunes.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service reveal" style="--i:0">
+            <i data-lucide="clipboard-check" class="service-icon"></i>
+            <div class="tagline">Pre-operatorio</div>
+            <h3>Evaluación &amp; preparación</h3>
+            <ul>
+              <li>Anamnesis nutricional completa y antropometría</li>
+              <li>Plan de descenso pre-quirúrgico (si lo requiere tu equipo)</li>
+              <li>Educación en hábitos para la fase post</li>
+              <li>Coordinación con cirujano y equipo bariátrico</li>
+            </ul>
+            <div class="service-foot">3 sesiones · 6 a 8 semanas</div>
+          </article>
+          <article class="service reveal" style="--i:1">
+            <i data-lucide="activity" class="service-icon"></i>
+            <div class="tagline">Post-operatorio</div>
+            <h3>Acompañamiento por fases</h3>
+            <ul>
+              <li>Plan nutricional ajustado a cada fase quirúrgica</li>
+              <li>Monitoreo de masa magra, hidratación y síntomas</li>
+              <li>Suplementación dirigida por exámenes</li>
+              <li>Sesiones quincenales los primeros 6 meses</li>
+            </ul>
+            <div class="service-foot">12 sesiones · 6 meses base</div>
+          </article>
+          <article class="service reveal" style="--i:2">
+            <i data-lucide="message-circle" class="service-icon"></i>
+            <div class="tagline">Mantención</div>
+            <h3>Seguimiento a largo plazo</h3>
+            <ul>
+              <li>Controles trimestrales presenciales u online</li>
+              <li>Reajuste del plan según hitos (1 año, 2 años, 5 años)</li>
+              <li>Estrategias de prevención de reganancia</li>
+              <li>Canal de mensajes directos entre sesiones</li>
+            </ul>
+            <div class="service-foot">Ongoing · desde el año 1</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA INLINE -->
+    <section class="cta-band" aria-label="Agenda tu primera consulta">
+      <div class="container-x">
+        <div class="cta-band-grid">
+          <h2>El primer paso es la consulta inicial. <br/>Conversemos antes de cualquier plan.</h2>
+          <a href="#contacto" class="btn btn-gold" style="padding:18px 36px;">Agendar consulta inicial</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="padded surface-alt" aria-labelledby="pricing-title">
+      <div class="container-x">
+        <div class="section-head reveal">
+          <span class="eyebrow">Planes</span>
+          <h2 id="pricing-title">Atención <span class="hl-italic">online</span> en todo Chile o presencial en Talca.</h2>
+          <p>Mismos protocolos clínicos. Distinta logística según lo que tu vida permita hoy.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card online reveal" style="--i:0">
+            <span class="badge">Más popular</span>
+            <h3>Online</h3>
+            <p class="pc-sub">Telemedicina para todo Chile. Mismo nivel clínico que la consulta presencial.</p>
+            <ul class="price-list">
+              <li class="price-row"><span class="label">Consulta inicial (75 min)</span><span class="value">$55.000</span></li>
+              <li class="price-row"><span class="label">Control quincenal (45 min)</span><span class="value">$32.000</span></li>
+              <li class="price-row"><span class="label">Plan trimestral (6 sesiones)</span><span class="value">$165.000</span></li>
+            </ul>
+            <ul class="price-includes" aria-label="Incluye">
+              <li><i data-lucide="check" style="width:16px;height:16px;"></i> Plan nutricional descargable</li>
+              <li><i data-lucide="check" style="width:16px;height:16px;"></i> Canal de WhatsApp entre sesiones</li>
+              <li><i data-lucide="check" style="width:16px;height:16px;"></i> Recordatorios y seguimiento de hidratación</li>
+            </ul>
+            <a href="#contacto" class="btn btn-gold pc-cta">Agendar online</a>
+          </article>
+
+          <article class="price-card presencial reveal" style="--i:1">
+            <h3>Presencial · Talca</h3>
+            <p class="pc-sub">Consulta en 33 Oriente 1965, Talca · oficina boutique, atención individual.</p>
+            <ul class="price-list">
+              <li class="price-row"><span class="label">Consulta inicial (75 min)</span><span class="value">$60.000</span></li>
+              <li class="price-row"><span class="label">Control quincenal (45 min)</span><span class="value">$36.000</span></li>
+              <li class="price-row"><span class="label">Plan trimestral (6 sesiones)</span><span class="value">$185.000</span></li>
+            </ul>
+            <ul class="price-includes" aria-label="Incluye">
+              <li><i data-lucide="check" style="width:16px;height:16px;"></i> Antropometría con bioimpedancia InBody</li>
+              <li><i data-lucide="check" style="width:16px;height:16px;"></i> Material físico impreso</li>
+              <li><i data-lucide="check" style="width:16px;height:16px;"></i> Coordinación directa con tu cirujano</li>
+            </ul>
+            <a href="#contacto" class="btn btn-outline-dark pc-cta">Agendar presencial</a>
+          </article>
+        </div>
+
+        <p class="pricing-foot">Bonificable por la mayoría de las isapres con código FONASA 0901001. Consulta el detalle al agendar.</p>
+      </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section class="padded" aria-labelledby="testi-title">
+      <div class="container-x">
+        <div class="section-head reveal">
+          <span class="eyebrow">Pacientes</span>
+          <h2 id="testi-title">Lo que <span class="hl-italic">comentan</span> mis pacientes.</h2>
+          <p>Voces reales de personas que pasaron por bypass o manga gástrica y hoy sostienen su cambio.</p>
+        </div>
+        <div class="testi-marquee reveal" aria-label="Testimonios de pacientes" tabindex="0">
+          <div class="testi-track" id="testiTrack">
+            <!-- Set 1 -->
+            <article class="testi">
+              <div class="qmark" aria-hidden="true">“</div>
+              <blockquote>Tiare fue la primera persona que no me trató como un caso. Me explicó cada fase, me anticipó cada tropiezo. Bajé los kilos que necesitaba y, dos años después, seguimos en control.</blockquote>
+              <div class="who">
+                <div class="name">Camila R.</div>
+                <div class="role">Bypass gástrico · 2023 · Talca</div>
+              </div>
+            </article>
+            <article class="testi">
+              <div class="qmark" aria-hidden="true">“</div>
+              <blockquote>Vivo en Iquique y la atención online fue impecable. Las pautas son claras, los mensajes responden rápido y siento que tengo a alguien clínicamente cerca, aunque estemos a 3.000 km.</blockquote>
+              <div class="who">
+                <div class="name">Felipe O.</div>
+                <div class="role">Manga gástrica · 2024 · Online</div>
+              </div>
+            </article>
+            <article class="testi">
+              <div class="qmark" aria-hidden="true">“</div>
+              <blockquote>Lo que más me ayudó fue hablar de la cabeza, no solo del plato. Tiare entiende que la cirugía no opera la ansiedad. Hoy como con calma. Eso, antes, no existía.</blockquote>
+              <div class="who">
+                <div class="name">Rosa M.</div>
+                <div class="role">Bypass · 2022 · Curicó</div>
+              </div>
+            </article>
+            <article class="testi">
+              <div class="qmark" aria-hidden="true">“</div>
+              <blockquote>Llegué con miedo a recuperar peso después del primer año. Tiare ajustó el plan, me dio rutina con proteínas reales y entendí por fin qué comer en cada etapa. Sigo estable.</blockquote>
+              <div class="who">
+                <div class="name">Javiera P.</div>
+                <div class="role">Manga · 2021 · Santiago</div>
+              </div>
+            </article>
+            <article class="testi">
+              <div class="qmark" aria-hidden="true">“</div>
+              <blockquote>El pre-operatorio con Tiare me cambió la cirugía. Llegué preparado, con menos grasa visceral y con la cabeza ordenada. El cirujano lo notó al toque.</blockquote>
+              <div class="who">
+                <div class="name">Mauricio V.</div>
+                <div class="role">Bypass · 2024 · Talca</div>
+              </div>
+            </article>
+            <article class="testi">
+              <div class="qmark" aria-hidden="true">“</div>
+              <blockquote>Después de años de dietas que no funcionaron, encontré un acompañamiento humano. Sin culpas, con datos y con un plan claro. Bajé 32 kilos y los he mantenido.</blockquote>
+              <div class="who">
+                <div class="name">Andrea L.</div>
+                <div class="role">Bypass · 2023 · Linares</div>
+              </div>
+            </article>
+            <article class="testi">
+              <div class="qmark" aria-hidden="true">“</div>
+              <blockquote>Lo que valoro es la honestidad. Si algo no anda, lo conversamos. Si algo va bien, lo celebramos. Es la primera vez que siento que un equipo de salud me escucha de verdad.</blockquote>
+              <div class="who">
+                <div class="name">Constanza A.</div>
+                <div class="role">Manga · 2022 · Online · Valdivia</div>
+              </div>
+            </article>
+            <article class="testi">
+              <div class="qmark" aria-hidden="true">“</div>
+              <blockquote>Me operé hace 6 meses y los controles trimestrales me ordenan. Tengo claro qué tomar, cuánta proteína, cómo leer mis exámenes. Antes andaba a ciegas.</blockquote>
+              <div class="who">
+                <div class="name">Diego F.</div>
+                <div class="role">Manga gástrica · 2025 · Talca</div>
+              </div>
+            </article>
+
+            <!-- Set 2 (duplicado para loop sin costuras, aria-hidden) -->
+            <article class="testi" aria-hidden="true">
+              <div class="qmark" aria-hidden="true">“</div>
+              <blockquote>Tiare fue la primera persona que no me trató como un caso. Me explicó cada fase, me anticipó cada tropiezo. Bajé los kilos que necesitaba y, dos años después, seguimos en control.</blockquote>
+              <div class="who">
+                <div class="name">Camila R.</div>
+                <div class="role">Bypass gástrico · 2023 · Talca</div>
+              </div>
+            </article>
+            <article class="testi" aria-hidden="true">
+              <div class="qmark" aria-hidden="true">“</div>
+              <blockquote>Vivo en Iquique y la atención online fue impecable. Las pautas son claras, los mensajes responden rápido y siento que tengo a alguien clínicamente cerca, aunque estemos a 3.000 km.</blockquote>
+              <div class="who">
+                <div class="name">Felipe O.</div>
+                <div class="role">Manga gástrica · 2024 · Online</div>
+              </div>
+            </article>
+            <article class="testi" aria-hidden="true">
+              <div class="qmark" aria-hidden="true">“</div>
+              <blockquote>Lo que más me ayudó fue hablar de la cabeza, no solo del plato. Tiare entiende que la cirugía no opera la ansiedad. Hoy como con calma. Eso, antes, no existía.</blockquote>
+              <div class="who">
+                <div class="name">Rosa M.</div>
+                <div class="role">Bypass · 2022 · Curicó</div>
+              </div>
+            </article>
+            <article class="testi" aria-hidden="true">
+              <div class="qmark" aria-hidden="true">“</div>
+              <blockquote>Llegué con miedo a recuperar peso después del primer año. Tiare ajustó el plan, me dio rutina con proteínas reales y entendí por fin qué comer en cada etapa. Sigo estable.</blockquote>
+              <div class="who">
+                <div class="name">Javiera P.</div>
+                <div class="role">Manga · 2021 · Santiago</div>
+              </div>
+            </article>
+            <article class="testi" aria-hidden="true">
+              <div class="qmark" aria-hidden="true">“</div>
+              <blockquote>El pre-operatorio con Tiare me cambió la cirugía. Llegué preparado, con menos grasa visceral y con la cabeza ordenada. El cirujano lo notó al toque.</blockquote>
+              <div class="who">
+                <div class="name">Mauricio V.</div>
+                <div class="role">Bypass · 2024 · Talca</div>
+              </div>
+            </article>
+            <article class="testi" aria-hidden="true">
+              <div class="qmark" aria-hidden="true">“</div>
+              <blockquote>Después de años de dietas que no funcionaron, encontré un acompañamiento humano. Sin culpas, con datos y con un plan claro. Bajé 32 kilos y los he mantenido.</blockquote>
+              <div class="who">
+                <div class="name">Andrea L.</div>
+                <div class="role">Bypass · 2023 · Linares</div>
+              </div>
+            </article>
+            <article class="testi" aria-hidden="true">
+              <div class="qmark" aria-hidden="true">“</div>
+              <blockquote>Lo que valoro es la honestidad. Si algo no anda, lo conversamos. Si algo va bien, lo celebramos. Es la primera vez que siento que un equipo de salud me escucha de verdad.</blockquote>
+              <div class="who">
+                <div class="name">Constanza A.</div>
+                <div class="role">Manga · 2022 · Online · Valdivia</div>
+              </div>
+            </article>
+            <article class="testi" aria-hidden="true">
+              <div class="qmark" aria-hidden="true">“</div>
+              <blockquote>Me operé hace 6 meses y los controles trimestrales me ordenan. Tengo claro qué tomar, cuánta proteína, cómo leer mis exámenes. Antes andaba a ciegas.</blockquote>
+              <div class="who">
+                <div class="name">Diego F.</div>
+                <div class="role">Manga gástrica · 2025 · Talca</div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="padded surface-alt" aria-labelledby="faq-title">
+      <div class="container-narrow">
+        <div class="section-head reveal">
+          <span class="eyebrow">Preguntas frecuentes</span>
+          <h2 id="faq-title">Las <span class="hl-italic">dudas</span> que llegan antes de agendar.</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item reveal" style="--i:0">
+            <button class="faq-trigger" aria-expanded="false" aria-controls="faq-1">
+              <span>¿En qué momento del proceso es mejor empezar?</span>
+              <i data-lucide="plus" class="faq-icon"></i>
+            </button>
+            <div class="faq-panel" id="faq-1" role="region">
+              <div class="faq-panel-inner"><div class="faq-panel-content">
+                Lo ideal son 6 a 8 semanas antes de la cirugía. Eso permite preparar el cuerpo, ajustar hábitos y bajar el peso que algunos equipos quirúrgicos solicitan. Si ya estás operada, podemos entrar en cualquier fase.
+              </div></div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal" style="--i:1">
+            <button class="faq-trigger" aria-expanded="false" aria-controls="faq-2">
+              <span>¿La consulta online funciona igual que la presencial?</span>
+              <i data-lucide="plus" class="faq-icon"></i>
+            </button>
+            <div class="faq-panel" id="faq-2">
+              <div class="faq-panel-inner"><div class="faq-panel-content">
+                Sí, con una salvedad: la antropometría con bioimpedancia se hace solo en consulta presencial. Para online te pediré medidas básicas en casa y trabajamos con tus exámenes médicos recientes.
+              </div></div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal" style="--i:2">
+            <button class="faq-trigger" aria-expanded="false" aria-controls="faq-3">
+              <span>¿Coordinas con mi cirujano y equipo médico?</span>
+              <i data-lucide="plus" class="faq-icon"></i>
+            </button>
+            <div class="faq-panel" id="faq-3">
+              <div class="faq-panel-inner"><div class="faq-panel-content">
+                Siempre. Cada paciente bariátrico necesita un equipo coordinado. Con tu autorización, mantengo comunicación con cirugía, kinesiología y psicología cuando es necesario.
+              </div></div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal" style="--i:3">
+            <button class="faq-trigger" aria-expanded="false" aria-controls="faq-4">
+              <span>¿Atiendes solo a pacientes bariátricos?</span>
+              <i data-lucide="plus" class="faq-icon"></i>
+            </button>
+            <div class="faq-panel" id="faq-4">
+              <div class="faq-panel-inner"><div class="faq-panel-content">
+                Mi especialidad es bariátrica y trastornos de la conducta alimentaria. También recibo pacientes que están evaluando cirugía o que han tenido reganancia y buscan retomar el proceso.
+              </div></div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal" style="--i:4">
+            <button class="faq-trigger" aria-expanded="false" aria-controls="faq-5">
+              <span>¿Las isapres bonifican las consultas?</span>
+              <i data-lucide="plus" class="faq-icon"></i>
+            </button>
+            <div class="faq-panel" id="faq-5">
+              <div class="faq-panel-inner"><div class="faq-panel-content">
+                La mayoría sí, mediante el código FONASA 0901001. La boleta se emite a tu nombre y la presentas para reembolso. El monto bonificado depende de tu plan.
+              </div></div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal" style="--i:5">
+            <button class="faq-trigger" aria-expanded="false" aria-controls="faq-6">
+              <span>¿Qué pasa si no logro adherencia al plan?</span>
+              <i data-lucide="plus" class="faq-icon"></i>
+            </button>
+            <div class="faq-panel" id="faq-6">
+              <div class="faq-panel-inner"><div class="faq-panel-content">
+                Es la pregunta más honesta y la más común. La adherencia se construye con planes realistas y con espacio para la conducta alimentaria, no con culpa. Ajustamos hasta que funcione, sin juicio.
+              </div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="padded" aria-labelledby="contact-title">
+      <div class="container-x">
+        <div class="contact-grid">
+          <div class="contact-info reveal reveal-left">
+            <span class="eyebrow">Contacto</span>
+            <h2 id="contact-title">Conversemos antes <br/>de cualquier <span class="hl-italic">plan</span>.</h2>
+            <p>Cuéntame en qué fase del proceso estás. Respondo personalmente cada mensaje en menos de 24 horas hábiles.</p>
+
+            <div class="contact-blocks">
+              <div class="contact-block">
+                <span class="icon-wrap"><i data-lucide="map-pin" style="width:18px;height:18px;"></i></span>
+                <div>
+                  <span class="label">Dirección</span>
+                  <span class="value">33 Oriente 1965, Talca · Región del Maule, Chile</span>
+                </div>
+              </div>
+              <div class="contact-block">
+                <span class="icon-wrap"><i data-lucide="message-square" style="width:18px;height:18px;"></i></span>
+                <div>
+                  <span class="label">WhatsApp directo</span>
+                  <a class="value" href="https://wa.me/56978732343" target="_blank" rel="noopener" style="color:var(--ink-soft); text-decoration:none;">+56 9 7873 2343</a>
+                </div>
+              </div>
+              <div class="contact-block">
+                <span class="icon-wrap"><i data-lucide="mail" style="width:18px;height:18px;"></i></span>
+                <div>
+                  <span class="label">Correo</span>
+                  <a class="value" href="mailto:contacto@tiarenutricion.cl" style="color:var(--ink-soft); text-decoration:none;">contacto@tiarenutricion.cl</a>
+                </div>
+              </div>
+              <div class="contact-block">
+                <span class="icon-wrap"><i data-lucide="instagram" style="width:18px;height:18px;"></i></span>
+                <div>
+                  <span class="label">Instagram</span>
+                  <a class="value" href="https://instagram.com/tiarenutricion" target="_blank" rel="noopener" style="color:var(--ink-soft); text-decoration:none;">@tiarenutricion</a>
+                </div>
+              </div>
+              <div class="contact-block">
+                <span class="icon-wrap"><i data-lucide="linkedin" style="width:18px;height:18px;"></i></span>
+                <div>
+                  <span class="label">LinkedIn</span>
+                  <a class="value" href="https://www.linkedin.com/in/tiare-sandoval-marchant/" target="_blank" rel="noopener" style="color:var(--ink-soft); text-decoration:none;">Tiare Sandoval Marchant</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form reveal reveal-right" id="contactForm" novalidate aria-label="Formulario de contacto">
+            <div class="form-row">
+              <div class="field">
+                <label for="f-name">Nombre completo</label>
+                <input id="f-name" name="name" type="text" required autocomplete="name" />
+              </div>
+              <div class="field">
+                <label for="f-email">Correo</label>
+                <input id="f-email" name="email" type="email" required autocomplete="email" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="f-phone">Teléfono / WhatsApp</label>
+                <input id="f-phone" name="phone" type="tel" autocomplete="tel" />
+              </div>
+              <div class="field">
+                <label for="f-modality">Modalidad</label>
+                <select id="f-modality" name="modality">
+                  <option value="online">Online</option>
+                  <option value="presencial">Presencial · Talca</option>
+                  <option value="indeciso">Aún no lo sé</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-stage">¿En qué fase estás?</label>
+              <select id="f-stage" name="stage">
+                <option value="evaluando">Evaluando cirugía</option>
+                <option value="pre">Pre-operatorio</option>
+                <option value="post-1m">Post-op (primer mes)</option>
+                <option value="post-6m">Post-op (1 a 6 meses)</option>
+                <option value="post-12m">Post-op (6 a 12 meses)</option>
+                <option value="mantencion">Mantención (1+ año)</option>
+                <option value="reganancia">Trabajando reganancia</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-msg">Cuéntame brevemente</label>
+              <textarea id="f-msg" name="message" rows="5" placeholder="Tu fecha de cirugía, qué has trabajado antes, qué buscas hoy…"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%; padding:16px;">
+              Enviar mensaje
+              <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+            </button>
+            <div class="form-feedback" id="formFeedback" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <div class="map-wrap reveal" aria-label="Mapa de la consulta">
+          <div class="map-meta">
+            <span class="eyebrow" style="margin-bottom:0;">Cómo llegar</span>
+            <h3>33 Oriente 1965 <span style="color:var(--ink-soft); font-weight:500;">·</span> <span style="font-style:italic; color:var(--brand-deep);">Talca</span></h3>
+            <p>Oficina boutique en pleno centro oriente de Talca. Estacionamiento disponible en la cuadra. A 6 minutos en auto desde la Plaza de Armas.</p>
+            <div class="map-actions">
+              <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=33+Oriente+1965+Talca+Chile" target="_blank" rel="noopener" style="padding:14px 22px; font-size:14px;">
+                <i data-lucide="navigation" style="width:16px;height:16px;"></i>
+                Cómo llegar
+              </a>
+              <a class="btn btn-ghost" href="https://wa.me/56978732343" target="_blank" rel="noopener" style="padding:14px 22px; font-size:14px;">
+                <i data-lucide="message-square" style="width:16px;height:16px;"></i>
+                Avisar por WhatsApp
+              </a>
+            </div>
+          </div>
+          <div class="map-frame">
+            <iframe
+              title="Ubicación de la consulta — 33 Oriente 1965, Talca"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=-71.6395%2C-35.4408%2C-71.6195%2C-35.4258&amp;layer=mapnik&amp;marker=-35.4333%2C-71.6295"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen></iframe>
+            <a class="map-link" href="https://www.openstreetmap.org/?mlat=-35.4333&amp;mlon=-71.6295#map=17/-35.4333/-71.6295" target="_blank" rel="noopener">Ver mapa más grande ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-foot">
+    <div class="container-x">
+      <div class="foot-grid">
+        <div>
+          <img src="assets/logo.png" alt="Tiare Sandoval — Nutricionista" style="height:64px; border-radius:8px; display:block;" />
+          <p class="foot-tag">Nutrición clínica boutique para pacientes bariátricos. Talca, Chile · Atención online en todo el país.</p>
+          <div class="foot-socials" aria-label="Redes sociales">
+            <a href="https://instagram.com/tiarenutricion" target="_blank" rel="noopener" aria-label="Instagram"><i data-lucide="instagram" style="width:18px;height:18px;"></i></a>
+            <a href="https://www.linkedin.com/in/tiare-sandoval-marchant/" target="_blank" rel="noopener" aria-label="LinkedIn"><i data-lucide="linkedin" style="width:18px;height:18px;"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4>Servicios</h4>
+          <ul>
+            <li><a href="#servicios">Pre-operatorio</a></li>
+            <li><a href="#servicios">Post-operatorio</a></li>
+            <li><a href="#servicios">Mantención</a></li>
+            <li><a href="#pricing">Planes y tarifas</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Sobre</h4>
+          <ul>
+            <li><a href="#sobre">Tiare Sandoval</a></li>
+            <li><a href="#metodo">El Método 360°</a></li>
+            <li><a href="#faq">Preguntas frecuentes</a></li>
+            <li><a href="#contacto">Agendar consulta</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contacto</h4>
+          <ul>
+            <li>33 Oriente 1965, Talca</li>
+            <li>Región del Maule · Chile</li>
+            <li><a href="mailto:contacto@tiarenutricion.cl">contacto@tiarenutricion.cl</a></li>
+            <li><a href="https://wa.me/56978732343" target="_blank" rel="noopener">+56 9 7873 2343 · WhatsApp</a></li>
+            <li><a href="https://instagram.com/tiarenutricion" target="_blank" rel="noopener">@tiarenutricion</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 Tiare Sandoval Marchant · Nutricionista, Reg. SS Maule.</span>
+        <span style="opacity:0.7;">Esta web no reemplaza consulta médica. Para emergencias, contacta a tu equipo quirúrgico.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script defer>
+    // Tailwind quick-fix for desktop nav (no Tailwind config — emulate with simple media)
+    (function applyResponsiveDisplay() {
+      const mq = window.matchMedia('(min-width: 1024px)');
+      const apply = () => {
+        document.querySelectorAll('nav[aria-label="Principal"]').forEach(el => el.style.display = mq.matches ? 'flex' : 'none');
+        document.querySelectorAll('.btn-gold.hidden.lg\\:inline-flex').forEach(el => el.style.display = mq.matches ? 'inline-flex' : 'none');
+        document.querySelectorAll('#menuOpen').forEach(el => el.style.display = mq.matches ? 'none' : 'inline-flex');
+      };
+      apply();
+      mq.addEventListener('change', apply);
+    })();
+
+    // Lucide icons
+    if (window.lucide) lucide.createIcons();
+
+    // Navbar scroll
+    function initNavbarScroll() {
+      const nav = document.getElementById('nav');
+      const onScroll = () => {
+        if (window.scrollY > 40) nav.classList.add('scrolled');
+        else nav.classList.remove('scrolled');
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
+
+    // Mobile drawer
+    function initMobileMenu() {
+      const drawer = document.getElementById('drawer');
+      const overlay = document.getElementById('drawerOverlay');
+      const open = document.getElementById('menuOpen');
+      const close = document.getElementById('menuClose');
+      const links = drawer.querySelectorAll('[data-close]');
+      const setOpen = (v) => {
+        drawer.classList.toggle('open', v);
+        overlay.classList.toggle('open', v);
+        drawer.setAttribute('aria-hidden', v ? 'false' : 'true');
+        open.setAttribute('aria-expanded', v ? 'true' : 'false');
+        document.body.style.overflow = v ? 'hidden' : '';
+      };
+      open.addEventListener('click', () => setOpen(true));
+      close.addEventListener('click', () => setOpen(false));
+      overlay.addEventListener('click', () => setOpen(false));
+      links.forEach(l => l.addEventListener('click', () => setOpen(false)));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+    }
+
+    // Scroll reveals
+    function initScrollReveals() {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(el => el.classList.add('visible')); return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      els.forEach(el => io.observe(el));
+    }
+
+    // FAQ accordion
+    function initFAQ() {
+      const items = document.querySelectorAll('.faq-item');
+      items.forEach(item => {
+        const trigger = item.querySelector('.faq-trigger');
+        trigger.addEventListener('click', () => {
+          const isOpen = item.classList.contains('open');
+          items.forEach(i => {
+            i.classList.remove('open');
+            i.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+          });
+          if (!isOpen) {
+            item.classList.add('open');
+            trigger.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+    }
+
+    // Form
+    function initFormValidation() {
+      const form = document.getElementById('contactForm');
+      const fb = document.getElementById('formFeedback');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let valid = true;
+        ['f-name','f-email'].forEach(id => {
+          const input = document.getElementById(id);
+          const field = input.closest('.field');
+          field.classList.remove('invalid');
+          if (!input.value.trim() || (input.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(input.value.trim()))) {
+            valid = false;
+            field.classList.add('invalid');
+          }
+        });
+        if (!valid) {
+          fb.style.color = '#c53030';
+          fb.textContent = 'Revisa los campos marcados, por favor.';
+          return;
+        }
+        fb.style.color = 'var(--brand-deep)';
+        fb.textContent = 'Mensaje enviado. Te responderé personalmente dentro de 24 horas hábiles.';
+        form.reset();
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initNavbarScroll();
+      initMobileMenu();
+      initScrollReveals();
+      initFAQ();
+      initFormValidation();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
